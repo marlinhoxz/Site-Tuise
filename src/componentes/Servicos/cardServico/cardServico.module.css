@@ -1,0 +1,158 @@
+.cardWrapper {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: radial-gradient(
+    200px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(255, 255, 255, 0.4),
+    transparent 70%
+  );
+  transition: transform 0.15s ease;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.cardWrapper:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.cardContainer {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  background-color: #ffffff;
+  border-radius: 23px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardContainer::before {
+  content: "";
+  position: absolute;
+  top: var(--mouse-y, -999px);
+  left: var(--mouse-x, -999px);
+  transform: translate(-50%, -50%);
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.cardContainer:hover::before {
+  opacity: 1;
+}
+
+.cardContainer[data-glow="glowVermelho"]::before {
+  background: radial-gradient(
+    circle,
+    rgba(180, 30, 30, 0.4) 0%,
+    transparent 70%
+  );
+}
+.cardContainer[data-glow="glowAzul"]::before {
+  background: radial-gradient(
+    circle,
+    rgba(42, 100, 180, 0.4) 0%,
+    transparent 70%
+  );
+}
+.cardContainer[data-glow="glowVerde"]::before {
+  background: radial-gradient(
+    circle,
+    rgba(30, 140, 80, 0.4) 0%,
+    transparent 70%
+  );
+}
+
+.cardHeader,
+.cardBody {
+  position: relative;
+  z-index: 1;
+}
+
+.cardHeader {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.glowVermelho {
+  background: radial-gradient(circle, #8b1a1a 0.2%, #1a0606 100%);
+}
+.glowAzul {
+  background: radial-gradient(circle, #2a4677 0.2%, #081125 100%);
+}
+.glowVerde {
+  background: radial-gradient(circle, #1b4235 0.2%, #091813 100%);
+}
+
+.iconWrapper {
+  width: 85px;
+  height: 65px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconImg {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.cardBody {
+  min-height: 350px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.tituloCard {
+  font-family: var(--fonte-titulo);
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.descricaoCard {
+  font-family: var(--fonte-subText);
+  font-size: 25px;
+  color: var(--colorText-2);
+  line-height: 30px;
+}
+
+.btnDetalhes {
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.btnDetalhes:hover {
+  background-color: #2563eb;
+}

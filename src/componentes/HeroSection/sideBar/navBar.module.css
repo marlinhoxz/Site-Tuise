@@ -1,0 +1,70 @@
+.sidebarContainer {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px;
+}
+
+.logo {
+  cursor: pointer;
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  font-family: var(--font-subText);
+}
+
+.navLinks {
+  font-family: var(--fonte-subText);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.navLinks a {
+  position: relative;
+  display: inline-block;
+}
+
+.navLinks a::before {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  content: "";
+  width: 0%;
+  height: 3px;
+  background: var(--bt-colab);
+  transition: all .3s ease;
+  opacity: 0;
+}
+
+.navLinks a:hover::before {
+  opacity: 1;
+  width: 50%;
+}
+
+
+
+.btn {
+  background: var(--bt-colab);
+  font-family: var(--fonte-subText);
+  padding: 11px 20px;
+  border-radius: 11px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.267);
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  transition: all .3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}

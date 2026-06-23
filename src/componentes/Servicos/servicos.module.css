@@ -1,0 +1,42 @@
+.containerServicos {
+  min-height: 100vh;
+  background: var(--bg-principal);
+}
+
+.titulo {
+  position: relative;
+  text-align: center;
+  padding: 60px;
+  font-family: var(--fonte-titulo);
+  color: var(--colorText-1);
+  font-weight: bold;
+  font-size: 40px;
+}
+
+.titulo::before {
+  position: absolute;
+  bottom: 40px;
+  left: 40%;
+  content: "";
+  width: 370px;
+  height: 3px;
+  background: var(--bt-colab);
+}
+
+.subText {
+  text-align: center;
+  font-family: var(--fonte-subText);
+  font-size: 25px;
+  color: var(--colorText-2);
+}
+
+.contaierGrid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 50px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  margin: 90px auto 0 auto;
+}
