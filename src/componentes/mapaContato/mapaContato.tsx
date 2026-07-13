@@ -35,10 +35,10 @@ const locais = [
   },
 ];
 
-// Centro inicial provisório (só usado antes do fitBounds ajustar)
+
 const center: [number, number] = [-22.83893, -43.27987];
 
-// Componente auxiliar que ajusta o zoom/posição pra mostrar todos os pontos
+
 function AjustarBounds({ locais }: { locais: { lat: number; lng: number }[] }) {
   const map = useMap();
 
@@ -46,6 +46,23 @@ function AjustarBounds({ locais }: { locais: { lat: number; lng: number }[] }) {
     const bounds = L.latLngBounds(locais.map((l) => [l.lat, l.lng]));
     map.fitBounds(bounds, { padding: [40, 40] });
   }, [locais, map]);
+
+  return null;
+}
+
+
+function CorrigirTamanho() {
+  const map = useMap();
+
+  useEffect(() => {
+    const resizeMap = () => map.invalidateSize();
+
+    resizeMap();
+
+   
+    window.addEventListener("resize", resizeMap);
+    return () => window.removeEventListener("resize", resizeMap);
+  }, [map]);
 
   return null;
 }
@@ -58,6 +75,7 @@ export default function MapaContato() {
       className={styles.mapaContainer}
       scrollWheelZoom={false}
     >
+      <CorrigirTamanho />
       <AjustarBounds locais={locais} />
 
       <TileLayer
