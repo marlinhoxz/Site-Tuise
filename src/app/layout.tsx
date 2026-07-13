@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import LenisScroll from "@/componentes/lenis/lenis";
+import "leaflet/dist/leaflet.css";
 
 
 
@@ -15,7 +17,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br" >
-      <body>{children}</body>
+      <body>
+        <LenisScroll />
+        {children}
+        </body>
     </html>
   );
 }

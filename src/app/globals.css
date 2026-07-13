@@ -39,3 +39,6 @@ ul,li {
   list-style: none;
 }
 
+.swiper-wrapper {
+  align-items: center;
+}
